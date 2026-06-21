@@ -1,0 +1,110 @@
+@model IEnumerable<SinhVien>
+
+@{
+    ViewData["Title"] = "Quản lý Sinh Viên";
+}
+
+<h1>Quản lý Sinh Viên</h1>
+
+<div class="card">
+    <form method="get">
+        <input name="tuKhoa"
+               value="@ViewBag.TuKhoa"
+               class="form-control"
+               placeholder="Tìm MSSV, tên, lớp, khoa..." />
+
+        <br />
+
+        <button class="btn btn-primary" type="submit">
+            Tìm kiếm
+        </button>
+
+        @if (User.IsInRole("Admin"))
+        {
+            <a class="btn btn-success" asp-action="Them">
+                Thêm mới
+            </a>
+        }
+    </form>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>MSSV</th>
+            <th>Họ tên</th>
+            <th>Ngày sinh</th>
+            <th>Giới tính</th>
+            <th>Email</th>
+            <th>Lớp</th>
+            <th>Khoa</th>
+            <th>Chức năng</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.MSSV</td>
+
+                <td>@item.HoTen</td>
+
+                <td>
+                    @item.NgaySinh.ToString("dd/MM/yyyy")
+                </td>
+
+                <td>
+                    @if (item.GioiTinh.ToString() == "Nu")
+                    {
+                        <span class="badge bg-danger">
+                            Nữ
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-primary">
+                            Nam
+                        </span>
+                    }
+                </td>
+
+                <td>@item.Email</td>
+
+                <td>
+                    @(item.Lop?.TenLop ?? "Chưa có")
+                </td>
+
+                <td>
+                    @(item.Lop?.Khoa?.TenKhoa ?? "Chưa có")
+                </td>
+
+                <td class="actions">
+
+                    <a class="btn btn-info btn-sm"
+                       asp-action="ChiTiet"
+                       asp-route-id="@item.Id">
+                        Chi tiết
+                    </a>
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a class="btn btn-warning btn-sm"
+                           asp-action="Sua"
+                           asp-route-id="@item.Id">
+                            Sửa
+                        </a>
+
+                        <a class="btn btn-danger btn-sm"
+                           asp-action="Xoa"
+                           asp-route-id="@item.Id"
+                           onclick="return confirm('Bạn có chắc muốn xóa sinh viên này?')">
+                            Xóa
+                        </a>
+                    }
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

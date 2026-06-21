@@ -1,0 +1,43 @@
+﻿@model IEnumerable<QuanLySinhVien.Models.NamHoc>
+
+<h1>Quản lý năm học</h1>
+
+<p>
+    <a asp-action="Them" class="btn btn-success">
+        Thêm năm học
+    </a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Năm học</th>
+            <th>Ngày bắt đầu</th>
+            <th>Ngày kết thúc</th>
+            <th>Đang mở</th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.TenNamHoc</td>
+                <td>@item.NgayBatDau.ToString("dd/MM/yyyy")</td>
+                <td>@item.NgayKetThuc.ToString("dd/MM/yyyy")</td>
+                <td>
+                    @(item.DangMo ? "Có" : "Không")
+                </td>
+                <td>
+                    <a asp-action="Sua" asp-route-id="@item.Id">Sửa</a> |
+                    <a asp-action="Xoa"
+                       asp-route-id="@item.Id"
+                       onclick="return confirm('Xóa năm học?')">
+                        Xóa
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

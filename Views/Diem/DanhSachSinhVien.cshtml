@@ -1,0 +1,47 @@
+﻿@model IEnumerable<QuanLySinhVien.Models.DangKyHocPhan>
+
+<h1>Danh sách sinh viên phụ trách</h1>
+
+<p>
+    <a class="btn btn-secondary" asp-action="Index">Quay lại điểm</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>MSSV</th>
+            <th>Họ tên</th>
+            <th>Lớp</th>
+            <th>Học phần</th>
+            <th>Học kỳ</th>
+            <th>Ngày đăng ký</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="6" class="text-center text-muted py-4">
+                    Chưa có sinh viên đăng ký lớp học phần do bạn phụ trách.
+                </td>
+            </tr>
+        }
+        else
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.SinhVien?.MSSV</td>
+                    <td>@item.SinhVien?.HoTen</td>
+                    <td>@item.SinhVien?.Lop?.TenLop</td>
+                    <td>@item.LopHocPhan?.HocPhan?.TenHocPhan</td>
+                    <td>
+                        @item.LopHocPhan?.HocKy?.TenHocKy -
+                        @item.LopHocPhan?.HocKy?.NamHoc?.TenNamHoc
+                    </td>
+                    <td>@item.NgayDangKy.ToString("dd/MM/yyyy")</td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

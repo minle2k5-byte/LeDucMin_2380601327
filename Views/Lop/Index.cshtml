@@ -1,0 +1,69 @@
+@model IEnumerable<Lop>
+
+<h1>Quản lý Lớp</h1>
+
+<div class="card">
+    <form method="get">
+        <input name="tuKhoa"
+               value="@ViewBag.TuKhoa"
+               class="form-control"
+               placeholder="Tìm lớp, khoa..." />
+
+        <br />
+
+        <button class="btn">Tìm kiếm</button>
+
+        @if (User.IsInRole("Admin"))
+        {
+            <a class="btn btn-success"
+               asp-action="Them">
+                Thêm mới
+            </a>
+        }
+    </form>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Mã lớp</th>
+            <th>Tên lớp</th>
+            <th>Khóa</th>
+            <th>Khoa</th>
+            <th>Chức năng</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.MaLop</td>
+                <td>@item.TenLop</td>
+                <td>@item.KhoaHoc</td>
+                <td>@item.Khoa?.TenKhoa</td>
+
+                <td class="actions">
+                    <a asp-action="ChiTiet"
+                       asp-route-id="@item.Id">
+                        Chi tiết
+                    </a>
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Sua"
+                           asp-route-id="@item.Id">
+                            Sửa
+                        </a>
+
+                        <a asp-action="Xoa"
+                           asp-route-id="@item.Id"
+                           onclick="return confirm('Xóa?')">
+                            Xóa
+                        </a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

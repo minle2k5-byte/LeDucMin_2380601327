@@ -1,0 +1,146 @@
+@model IEnumerable<QuanLySinhVien.Models.LopHocPhan>
+@using QuanLySinhVien.Models
+
+@{
+    var dsDaDangKy = ViewBag.DanhSachDaDangKy as IEnumerable<DangKyHocPhan>
+                     ?? Enumerable.Empty<DangKyHocPhan>();
+}
+
+<h1>Đăng ký học phần</h1>
+
+@if (TempData["ThongBao"] != null)
+{
+    <div class="alert alert-ok">@TempData["ThongBao"]</div>
+}
+
+@if (TempData["Loi"] != null)
+{
+    <div class="alert alert-error">@TempData["Loi"]</div>
+}
+
+<h2>Danh sách môn mở</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Học phần</th>
+            <th>Tín chỉ</th>
+            <th>Giảng viên</th>
+            <th>Học kỳ</th>
+            <th>Lịch học</th>
+            <th>Thời gian mở</th>
+            <th>Phòng</th>
+            <th>Chức năng</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="8" class="text-center text-muted">
+                    Chưa có lớp học phần đang mở đăng ký.
+                </td>
+            </tr>
+        }
+        else
+        {
+            foreach (var item in Model)
+            {
+                var daDangKy = dsDaDangKy.Any(x => x.LopHocPhanId == item.Id);
+                <tr>
+                    <td>@item.HocPhan?.TenHocPhan</td>
+                    <td>@item.HocPhan?.SoTinChi</td>
+                    <td>@item.GiangVien?.HoTen</td>
+                    <td>@item.HocKy?.TenHocKy - @item.HocKy?.NamHoc?.TenNamHoc</td>
+                    <td>
+                        @if (item.LichHocs != null && item.LichHocs.Any())
+                        {
+                            foreach (var lich in item.LichHocs.OrderBy(x => x.NgayHoc).ThenBy(x => x.TietBatDau))
+                            {
+                                <div>
+                                    @lich.Thu, @(lich.NgayHoc?.ToString("dd/MM/yyyy")),
+                                    tiết @lich.TietBatDau - @lich.TietKetThuc, phòng @lich.PhongHoc
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div>@item.Thu, @(item.NgayHoc?.ToString("dd/MM/yyyy")), tiết @item.TietBatDau - @item.TietKetThuc, phòng @item.PhongHoc</div>
+                        }
+                    </td>
+                    <td>
+                        @item.NgayMoDangKy?.ToString("dd/MM/yyyy")
+                        -
+                        @item.NgayDongDangKy?.ToString("dd/MM/yyyy")
+                    </td>
+                    <td>@(item.LichHocs != null && item.LichHocs.Any() ? string.Join(", ", item.LichHocs.Select(x => x.PhongHoc).Where(x => !string.IsNullOrWhiteSpace(x)).Distinct()) : item.PhongHoc)</td>
+                    <td>
+                        @if (User.IsInRole("SinhVien"))
+                        {
+                            if (daDangKy)
+                            {
+                                <span class="text-success fw-bold">Đã đăng ký</span>
+                            }
+                            else
+                            {
+                                <a class="btn" asp-action="DangKy" asp-route-id="@item.Id">Đăng ký</a>
+                            }
+                        }
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+<h2>Danh sách đã đăng ký</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Sinh viên</th>
+            <th>Học phần</th>
+            <th>Ngày đăng ký</th>
+            <th>Học kỳ</th>
+            <th>Trạng thái</th>
+            <th>Chức năng</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!dsDaDangKy.Any())
+        {
+            <tr>
+                <td colspan="6" class="text-center text-muted">
+                    Chưa đăng ký học phần nào.
+                </td>
+            </tr>
+        }
+        else
+        {
+            foreach (var dk in dsDaDangKy)
+            {
+                <tr>
+                    <td>@dk.SinhVien?.HoTen</td>
+                    <td>@dk.LopHocPhan?.HocPhan?.TenHocPhan</td>
+                    <td>@dk.NgayDangKy.ToString("dd/MM/yyyy")</td>
+                    <td>
+                        @dk.LopHocPhan?.HocKy?.TenHocKy -
+                        @dk.LopHocPhan?.HocKy?.NamHoc?.TenNamHoc
+                    </td>
+                    <td>@(dk.TrangThai == TrangThaiDangKy.DaDangKy ? "Đã đăng ký" : "Đã hủy")</td>
+                    <td>
+                        @if (dk.TrangThai == TrangThaiDangKy.DaDangKy)
+                        {
+                            <a class="btn btn-danger"
+                               asp-action="Huy"
+                               asp-route-id="@dk.Id"
+                               onclick="return confirm('Hủy học phần này?')">
+                                Hủy
+                            </a>
+                        }
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

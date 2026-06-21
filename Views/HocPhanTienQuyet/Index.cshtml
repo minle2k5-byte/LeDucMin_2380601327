@@ -1,0 +1,21 @@
+﻿@model IEnumerable<HocPhan>
+
+<h1>Học phần tiên quyết</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Học phần</th>
+            <th>Môn yêu cầu tiên quyết</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.TenHocPhan</td>
+                <td>@item.DieuKienTienQuyet</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,9 @@
+@model GiangVien
+<h1>Thêm Giảng Viên</h1>
+<div class="card"><form asp-action="Them" method="post">
+<div class="form-group"><label>Mã GV</label><input asp-for="MaGV" class="form-control"/></div>
+<div class="form-group"><label>Họ tên</label><input asp-for="HoTen" class="form-control"/></div>
+<div class="form-group"><label>Email</label><input asp-for="Email" class="form-control"/></div>
+<div class="form-group"><label>Chuyên ngành</label><input asp-for="ChuyenNganh" class="form-control"/></div>
+<div class="form-group"><label>Khoa</label><select asp-for="KhoaId" asp-items="ViewBag.KhoaId" class="form-control"><option value="">-- Chọn khoa --</option></select></div>
+<button class="btn">Lưu</button> <a class="btn btn-secondary" asp-action="Index">Quay lại</a></form></div>

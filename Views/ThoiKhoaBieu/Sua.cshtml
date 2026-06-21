@@ -1,0 +1,101 @@
+﻿@model LopHocPhan
+
+<h1>Sửa lịch học</h1>
+
+<div class="card">
+    <form asp-action="Sua" method="post">
+        <input type="hidden" asp-for="Id" />
+
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <div class="form-group">
+            <label>Học phần</label>
+            <select asp-for="HocPhanId" asp-items="ViewBag.HocPhanId" class="form-control"></select>
+        </div>
+
+        <div class="form-group">
+            <label>Giảng viên</label>
+            <select asp-for="GiangVienId" asp-items="ViewBag.GiangVienId" class="form-control"></select>
+        </div>
+
+        <div class="form-group">
+            <label>Học kỳ</label>
+            <select asp-for="HocKyId" asp-items="ViewBag.HocKyId" class="form-control"></select>
+        </div>
+
+        <div class="form-group">
+            <label>Ngày mở đăng ký</label>
+            <input asp-for="NgayMoDangKy" type="date" class="form-control" />
+        </div>
+
+        <div class="form-group">
+            <label>Ngày đóng đăng ký</label>
+            <input asp-for="NgayDongDangKy" type="date" class="form-control" />
+        </div>
+
+        <div class="form-group">
+            <label>Sĩ số tối đa</label>
+            <input asp-for="SiSoToiDa" class="form-control" />
+        </div>
+
+        @for (int i = 0; i < 3; i++)
+        {
+            var soBuoi = i + 1;
+
+            <div class="card mt-3 p-3">
+                <h3>Buổi @soBuoi</h3>
+
+                <div class="form-group">
+                    <label>Thứ</label>
+                    <input name="LichHocs[@i].Thu"
+                           value="@(Model.LichHocs.Count > i ? Model.LichHocs[i].Thu : "")"
+                           class="form-control" />
+                </div>
+
+                <div class="form-group">
+                    <label>Ngày học</label>
+                    @{
+                        var thuDangChon = Model.LichHocs.Count > i ? Model.LichHocs[i].Thu : "";
+                    }
+
+                    <select name="LichHocs[@i].Thu" class="form-control">
+                        <option value="">-- Chọn thứ --</option>
+                        <option value="Thứ 2" selected="@(thuDangChon == "Thứ 2")">Thứ 2</option>
+                        <option value="Thứ 3" selected="@(thuDangChon == "Thứ 3")">Thứ 3</option>
+                        <option value="Thứ 4" selected="@(thuDangChon == "Thứ 4")">Thứ 4</option>
+                        <option value="Thứ 5" selected="@(thuDangChon == "Thứ 5")">Thứ 5</option>
+                        <option value="Thứ 6" selected="@(thuDangChon == "Thứ 6")">Thứ 6</option>
+                        <option value="Thứ 7" selected="@(thuDangChon == "Thứ 7")">Thứ 7</option>
+                        <option value="Chủ nhật" selected="@(thuDangChon == "Chủ nhật")">Chủ nhật</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Tiết bắt đầu</label>
+                    <input name="LichHocs[@i].TietBatDau"
+                           type="number"
+                           value="@(Model.LichHocs.Count > i ? Model.LichHocs[i].TietBatDau : 0)"
+                           class="form-control" />
+                </div>
+
+                <div class="form-group">
+                    <label>Tiết kết thúc</label>
+                    <input name="LichHocs[@i].TietKetThuc"
+                           type="number"
+                           value="@(Model.LichHocs.Count > i ? Model.LichHocs[i].TietKetThuc : 0)"
+                           class="form-control" />
+                </div>
+
+                <div class="form-group">
+                    <label>Phòng học</label>
+                    <input name="LichHocs[@i].PhongHoc"
+                           value="@(Model.LichHocs.Count > i ? Model.LichHocs[i].PhongHoc : "")"
+                           class="form-control" />
+                </div>
+            </div>
+        }
+
+        <button class="btn btn-primary mt-3">Cập nhật</button>
+        <a class="btn btn-secondary mt-3" asp-action="Index">Quay lại</a>
+    </form>
+</div>

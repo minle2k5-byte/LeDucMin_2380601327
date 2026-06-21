@@ -1,0 +1,44 @@
+﻿@{
+    ViewData["Title"] = "Quên mật khẩu";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Quên mật khẩu</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <div class="login-page">
+        <div class="login-box">
+
+            <div class="logo-container">
+                <img src="~/images/quenmk.jpg" class="login-logo" />
+            </div>
+
+            <h2 class="app-title">Quên mật khẩu</h2>
+
+            @if (ViewBag.Loi != null)
+            {
+                <div class="alert alert-danger">@ViewBag.Loi</div>
+            }
+
+            <form method="post">
+                <div class="mb-3">
+                    <label>Email tài khoản</label>
+                    <input type="email" name="email" class="form-control" required />
+                </div>
+
+                <button type="submit" class="btn-login">Gửi mã OTP</button>
+            </form>
+
+            <div class="text-center mt-3">
+                <a asp-action="DangNhap">Quay lại đăng nhập</a>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

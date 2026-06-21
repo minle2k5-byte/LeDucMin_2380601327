@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Xác nhận OTP";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Xác nhận OTP</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <div class="login-page">
+        <div class="login-box">
+
+            <div class="logo-container">
+                <img src="~/images/xacthucotp.jpg" class="login-logo" />
+            </div>
+
+            <h2 class="app-title">Xác nhận OTP</h2>
+
+            @if (ViewBag.Loi != null)
+            {
+                <div class="alert alert-danger">@ViewBag.Loi</div>
+            }
+
+            <form method="post">
+                <div class="mb-3">
+                    <label>Mã OTP</label>
+                    <input type="text" name="otp" class="form-control" required />
+                </div>
+
+                <button type="submit" class="btn-login">
+                    Xác nhận
+                </button>
+            </form>
+
+        </div>
+    </div>
+</body>
+</html>

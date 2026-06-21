@@ -1,0 +1,246 @@
+@using QuanLySinhVien.Models
+
+@{
+    ViewData["Title"] = "Dashboard";
+
+    var tongHocPhi = (decimal)ViewBag.TongHocPhi;
+    var daThanhToan = (decimal)ViewBag.DaThanhToan;
+    var chuaThanhToan = (decimal)ViewBag.ChuaThanhToan;
+
+    var topDiem = ViewBag.TopDiem as List<Diem>;
+    var lichThi = ViewBag.LichThiGanNhat as List<LichThi>;
+    var thongBao = ViewBag.ThongBaoMoi as List<ThongBao>;
+}
+
+<div class="container-fluid">
+
+    <div class="mb-4">
+        <h1 class="fw-bold">Dashboard</h1>
+        <p class="text-muted">Tổng quan hệ thống quản lý sinh viên</p>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 rounded-4 p-4">
+                <div class="text-muted">Sinh viên</div>
+                <h2 class="text-primary fw-bold">@ViewBag.TongSinhVien</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 rounded-4 p-4">
+                <div class="text-muted">Giảng viên</div>
+                <h2 class="text-success fw-bold">@ViewBag.TongGiangVien</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 rounded-4 p-4">
+                <div class="text-muted">Lớp học</div>
+                <h2 class="text-warning fw-bold">@ViewBag.TongLop</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 rounded-4 p-4">
+                <div class="text-muted">Học phần</div>
+                <h2 class="text-danger fw-bold">@ViewBag.TongHocPhan</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0 rounded-4 p-4">
+                <h4 class="fw-bold mb-3">Tình hình học phí</h4>
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <p class="text-muted mb-1">Tổng học phí</p>
+                        <h3 class="fw-bold">@tongHocPhi.ToString("N0") đ</h3>
+                    </div>
+
+                    <div class="col-md-4">
+                        <p class="text-muted mb-1">Đã thanh toán</p>
+                        <h3 class="fw-bold text-success">@daThanhToan.ToString("N0") đ</h3>
+                    </div>
+
+                    <div class="col-md-4">
+                        <p class="text-muted mb-1">Chưa thanh toán</p>
+                        <h3 class="fw-bold text-danger">@chuaThanhToan.ToString("N0") đ</h3>
+                    </div>
+                </div>
+
+                <canvas id="hocPhiChart" height="100"></canvas>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 rounded-4 p-4">
+                <h4 class="fw-bold mb-3">Giới tính sinh viên</h4>
+                <canvas id="gioiTinhChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 rounded-4 p-4">
+                <h4 class="fw-bold mb-3">Top điểm cao</h4>
+
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Sinh viên</th>
+                            <th>Học phần</th>
+                            <th>Điểm</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (topDiem != null)
+                        {
+                            foreach (var item in topDiem)
+                            {
+                                <tr>
+                                    <td>@item.SinhVien?.HoTen</td>
+                                    <td>@item.LopHocPhan?.HocPhan?.TenHocPhan</td>
+                                    <td>
+                                        <span class="badge bg-primary">
+                                            @item.DiemTongKet.ToString("0.00")
+                                        </span>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 rounded-4 p-4">
+                <h4 class="fw-bold mb-3">Cảnh báo học vụ</h4>
+
+                <div class="alert @(ViewBag.SoCanhBao > 0 ? "alert-danger" : "alert-success") rounded-4">
+                    @if (ViewBag.SoCanhBao > 0)
+                    {
+                        <b>Có @ViewBag.SoCanhBao sinh viên/học phần điểm thấp.</b>
+                        <br />
+                        <span>Cần theo dõi và cải thiện kết quả học tập.</span>
+                    }
+                    else
+                    {
+                        <b>Không có cảnh báo học vụ.</b>
+                    }
+                </div>
+
+                <h5 class="mt-3">
+                    GPA chung:
+                    <span class="badge bg-dark">@ViewBag.GPA</span>
+                </h5>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-7">
+            <div class="card shadow-sm border-0 rounded-4 p-4">
+                <h4 class="fw-bold mb-3">Lịch thi sắp tới</h4>
+
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Ngày thi</th>
+                            <th>Học phần</th>
+                            <th>Giảng viên</th>
+                            <th>Phòng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (lichThi != null)
+                        {
+                            foreach (var item in lichThi)
+                            {
+                                <tr>
+                                    <td>@item.NgayThi.ToString("dd/MM/yyyy") @item.GioThi</td>
+                                    <td>@item.HocPhan?.TenHocPhan</td>
+                                    <td>@item.GiangVien?.HoTen</td>
+                                    <td>@item.PhongThi</td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="card shadow-sm border-0 rounded-4 p-4">
+                <h4 class="fw-bold mb-3">Thông báo mới nhất</h4>
+
+                @if (thongBao != null && thongBao.Any())
+                {
+                    foreach (var item in thongBao)
+                    {
+                        <div class="border-bottom pb-2 mb-2">
+                            <b>@item.TieuDe</b>
+                            <br />
+                            <small class="text-muted">
+                                @item.NgayGui.ToString("dd/MM/yyyy HH:mm")
+                            </small>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="text-muted">Chưa có thông báo.</div>
+                }
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        new Chart(document.getElementById('hocPhiChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Tổng học phí', 'Đã thanh toán', 'Chưa thanh toán'],
+                datasets: [{
+                    label: 'Số tiền',
+                    data: [
+                        @tongHocPhi,
+                        @daThanhToan,
+                        @chuaThanhToan
+                    ],
+                    backgroundColor: ['#2563eb', '#16a34a', '#dc2626']
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('gioiTinhChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Nam', 'Nữ'],
+                datasets: [{
+                    data: [@ViewBag.Nam, @ViewBag.Nu],
+                    backgroundColor: ['#2563eb', '#ec4899']
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+    </script>
+}

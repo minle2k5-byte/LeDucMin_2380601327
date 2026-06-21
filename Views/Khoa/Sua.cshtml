@@ -1,0 +1,9 @@
+@model Khoa
+@{ ViewData["Title"] = "Sửa Khoa"; }
+<h1>Sửa Khoa</h1>
+<div class="card"><form asp-action="Sua" method="post">
+<input type="hidden" asp-for="Id" />
+<div class="form-group"><label>Mã khoa</label><input asp-for="MaKhoa" type="text" class="form-control" /><span asp-validation-for="MaKhoa"></span></div>
+<div class="form-group"><label>Tên khoa</label><input asp-for="TenKhoa" type="text" class="form-control" /><span asp-validation-for="TenKhoa"></span></div>
+<div class="form-group"><label>Mô tả</label><textarea asp-for="MoTa" class="form-control"></textarea><span asp-validation-for="MoTa"></span></div>
+<button class="btn">Lưu</button> <a class="btn btn-secondary" asp-action="Index">Quay lại</a></form></div>

@@ -1,0 +1,6 @@
+@model SinhVien
+<h1>Chi tiết Sinh Viên</h1>
+<div class="card">
+<p><b>MSSV:</b> @Model.MSSV</p><p><b>Họ tên:</b> @Model.HoTen</p><p><b>Ngày sinh:</b> @Model.NgaySinh.ToString("dd/MM/yyyy")</p><p><b>Giới tính:</b> @Model.GioiTinh</p><p><b>Email:</b> @Model.Email</p><p><b>SĐT:</b> @Model.SoDienThoai</p><p><b>Địa chỉ:</b> @Model.DiaChi</p><p><b>Lớp:</b> @Model.Lop?.TenLop</p><p><b>Khoa:</b> @Model.Lop?.Khoa?.TenKhoa</p>
+<a class="btn btn-secondary" asp-action="Index">Quay lại</a>
+</div>

@@ -1,0 +1,49 @@
+﻿@model IEnumerable<LichThi>
+
+<h1>Lịch thi</h1>
+
+@if (User.IsInRole("Admin"))
+{
+    <a class="btn btn-success" asp-action="Them">Thêm lịch thi</a>
+}
+
+
+<table class="table">
+    <tr>
+        <th>Học phần</th>
+        <th>Giảng viên</th>
+        <th>Ngày thi</th>
+        <th>Giờ thi</th>
+        <th>Phòng thi</th>
+        <th>Hình thức</th>
+
+        @if (User.IsInRole("Admin"))
+        {
+            <th>Chức năng</th>
+        }
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.HocPhan?.TenHocPhan</td>
+            <td>@item.GiangVien?.HoTen</td>
+            <td>@item.NgayThi.ToString("dd/MM/yyyy")</td>
+            <td>@item.GioThi</td>
+            <td>@item.PhongThi</td>
+            <td>@item.HinhThucThi</td>
+
+            @if (User.IsInRole("Admin"))
+            {
+                <td>
+                    <a asp-action="Sua" asp-route-id="@item.Id">Sửa</a> |
+                    <a asp-action="Xoa"
+                       asp-route-id="@item.Id"
+                       onclick="return confirm('Xóa lịch thi này?')">
+                        Xóa
+                    </a>
+                </td>
+            }
+        </tr>
+    }
+</table>

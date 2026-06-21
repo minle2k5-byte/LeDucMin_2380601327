@@ -1,0 +1,41 @@
+@model Lop
+
+<h1>Thêm Lớp</h1>
+
+<div class="card">
+    <form asp-action="Them" method="post">
+
+        <div class="form-group">
+            <label>Mã lớp</label>
+            <input asp-for="MaLop" class="form-control" />
+        </div>
+
+        <div class="form-group">
+            <label>Tên lớp</label>
+            <input asp-for="TenLop" class="form-control" />
+        </div>
+
+        <div class="form-group">
+            <label>Khóa</label>
+            <input asp-for="KhoaHoc" class="form-control" />
+        </div>
+
+        <div class="form-group">
+            <label>Khoa</label>
+            <select asp-for="KhoaId"
+                    asp-items="ViewBag.KhoaId"
+                    class="form-control">
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Lưu
+        </button>
+
+        <a class="btn btn-secondary"
+           asp-action="Index">
+            Quay lại
+        </a>
+
+    </form>
+</div>

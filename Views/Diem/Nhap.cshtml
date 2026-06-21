@@ -1,0 +1,64 @@
+@model Diem
+
+<h1>Nhập điểm</h1>
+
+<div class="card">
+    <form asp-action="Nhap" method="post">
+
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+        <div class="form-group mb-3">
+            <label>Sinh viên</label>
+            <select asp-for="SinhVienId" asp-items="ViewBag.SinhVienId" class="form-control"></select>
+
+        </div>
+
+        <div class="form-group mb-3">
+            <label>Lớp học phần</label>
+            <select asp-for="LopHocPhanId" asp-items="ViewBag.LopHocPhanId" class="form-control"></select>
+        </div>
+
+        <div class="form-group mb-3">
+            <label>Điểm chuyên cần 30%</label>
+            <input asp-for="DiemChuyenCan"
+                   type="number"
+                   step="0.1"
+                   min="0"
+                   max="10"
+                   class="form-control" />
+        </div>
+
+        <div class="form-group mb-3">
+            <label>Điểm giữa kỳ 30%</label>
+            <input asp-for="DiemGiuaKy"
+                   type="number"
+                   step="0.1"
+                   min="0"
+                   max="10"
+                   class="form-control" />
+        </div>
+
+        <div class="form-group mb-3">
+            <label>Điểm bài tập cá nhân 40%</label>
+            <input asp-for="DiemBaiTapCaNhan"
+                   type="number"
+                   step="0.1"
+                   min="0"
+                   max="10"
+                   class="form-control" />
+        </div>
+
+        <div class="form-group mb-3">
+            <label>Điểm thi cuối kỳ 50%</label>
+            <input asp-for="DiemCuoiKy"
+                   type="number"
+                   step="0.1"
+                   min="0"
+                   max="10"
+                   class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Lưu điểm</button>
+        <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+    </form>
+</div>

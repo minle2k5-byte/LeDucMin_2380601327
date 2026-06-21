@@ -1,0 +1,62 @@
+﻿@model IEnumerable<Diem>
+
+@{
+    ViewData["Title"] = "Cảnh báo học vụ";
+}
+
+<h1>Cảnh báo học vụ</h1>
+
+@if (User.IsInRole("Admin") || User.IsInRole("GiangVien"))
+{
+    <div class="card">
+        <a class="btn btn-success" asp-action="XuatExcel">
+            Xuất Excel
+        </a>
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-ok">
+        Không có cảnh báo học vụ.
+    </div>
+}
+else
+{
+    <div class="alert alert-error">
+        <b>Cảnh báo:</b> Có học phần điểm thấp, cần cải thiện.
+    </div>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>MSSV</th>
+                <th>Họ tên</th>
+                <th>Lớp</th>
+                <th>Học phần</th>
+                <th>Điểm tổng kết</th>
+                <th>Nội dung cảnh báo</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.SinhVien?.MSSV</td>
+                    <td>@item.SinhVien?.HoTen</td>
+                    <td>@item.SinhVien?.Lop?.TenLop</td>
+                    <td>@item.LopHocPhan?.HocPhan?.TenHocPhan</td>
+                    <td>
+                        <span class="badge bg-danger">
+                            @item.DiemTongKet.ToString("0.00")
+                        </span>
+                    </td>
+                    <td>
+                        Điểm thấp, cần cải thiện kết quả học tập.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

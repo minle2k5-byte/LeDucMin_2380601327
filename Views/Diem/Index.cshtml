@@ -1,0 +1,62 @@
+
+@model IEnumerable<QuanLySinhVien.Models.Diem>
+
+<h1>Quản lý Điểm</h1>
+
+@if (TempData["ThongBao"] != null)
+{
+    <div class="alert alert-success">@TempData["ThongBao"]</div>
+}
+@if (User.IsInRole("GiangVien"))
+{
+    <div class="mb-3">
+        <a asp-action="Nhap" class="btn btn-success">Nhập điểm</a>
+        <a asp-action="DanhSachSinhVien" class="btn btn-primary">Danh sách sinh viên</a>
+    </div>
+}
+
+<table class="table mt-3">
+    <thead>
+        <tr>
+            <th>Sinh viên</th>
+            <th>Học phần</th>
+            <th>Học kỳ</th>
+            <th>Chuyên cần 30%</th>
+            <th>Giữa kỳ 30%</th>
+            <th>Bài tập cá nhân 40%</th>
+            <th>Quá trình 50%</th>
+            <th>Cuối kỳ 50%</th>
+            <th>Tổng kết</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="9" class="text-center text-muted">
+                    Chưa có điểm phù hợp để hiển thị.
+                </td>
+            </tr>
+        }
+        else
+        {
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.SinhVien?.HoTen</td>
+                    <td>@item.LopHocPhan?.HocPhan?.TenHocPhan</td>
+                    <td>
+                        @item.LopHocPhan?.HocKy?.TenHocKy -
+                        @item.LopHocPhan?.HocKy?.NamHoc?.TenNamHoc
+                    </td>
+                    <td>@item.DiemChuyenCan</td>
+                    <td>@item.DiemGiuaKy</td>
+                    <td>@item.DiemBaiTapCaNhan</td>
+                    <td>@item.DiemQuaTrinh</td>
+                    <td>@item.DiemCuoiKy</td>
+                    <td>@item.DiemTongKet</td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

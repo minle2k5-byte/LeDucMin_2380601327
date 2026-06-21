@@ -1,0 +1,43 @@
+﻿@model IEnumerable<ChungChi>
+
+<h1>Chứng chỉ</h1>
+
+@if (User.IsInRole("SinhVien"))
+{
+    <a class="btn btn-primary" asp-action="Nop">Nộp chứng chỉ</a>
+}
+
+<table class="table">
+    <tr>
+        <th>Sinh viên</th>
+        <th>Tên chứng chỉ</th>
+        <th>Ngày nộp</th>
+        <th>Tệp đính kèm</th>
+        <th>Trạng thái</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.SinhVien?.HoTen</td>
+            <td>@item.TenChungChi</td>
+            <td>@item.NgayNop.ToString("dd/MM/yyyy")</td>
+            <td>
+                <a href="~/uploads/@item.TepDinhKem" target="_blank">
+                    Xem
+                </a>
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <span> | </span>
+
+                    <a asp-action="Duyet"
+                       asp-route-id="@item.Id">
+                        Duyệt
+                    </a>
+                }
+            </td>
+            <td>@item.TrangThai</td>
+        </tr>
+    }
+</table>

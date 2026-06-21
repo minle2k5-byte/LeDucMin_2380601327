@@ -1,0 +1,21 @@
+@model Lop
+
+<h1>Chi tiết Lớp</h1>
+
+<div class="card">
+    <p><b>Mã lớp:</b> @Model.MaLop</p>
+    <p><b>Tên lớp:</b> @Model.TenLop</p>
+    <p><b>Khóa:</b> @Model.KhoaHoc</p>
+    <p><b>Khoa:</b> @Model.Khoa?.TenKhoa</p>
+
+    <h3>Sinh viên thuộc lớp</h3>
+
+    <ul>
+        @foreach (var sv in Model.SinhViens)
+        {
+            <li>@sv.MSSV - @sv.HoTen</li>
+        }
+    </ul>
+
+    <a class="btn btn-secondary" asp-action="Index">Quay lại</a>
+</div>

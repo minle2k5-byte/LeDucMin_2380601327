@@ -1,0 +1,5 @@
+@model IEnumerable<AuditLog>
+<h1>Nhật ký hệ thống</h1>
+<table class="table"><thead><tr><th>Thời gian</th><th>Người thực hiện</th><th>Hành động</th><th>Bảng</th><th>Dữ liệu cũ</th><th>Dữ liệu mới</th></tr></thead><tbody>
+@foreach(var item in Model){<tr><td>@item.ThoiGian.ToString("dd/MM/yyyy HH:mm")</td><td>@item.NguoiThucHien</td><td>@item.HanhDong</td><td>@item.BangDuLieu</td><td>@item.DuLieuCu</td><td>@item.DuLieuMoi</td></tr>}
+</tbody></table>

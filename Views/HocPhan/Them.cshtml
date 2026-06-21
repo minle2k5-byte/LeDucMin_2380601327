@@ -1,0 +1,11 @@
+@model HocPhan
+@{ ViewData["Title"] = "Thêm HocPhan"; }
+<h1>Thêm HocPhan</h1>
+<div class="card"><form asp-action="Them" method="post">
+<input type="hidden" asp-for="Id" />
+<div class="form-group"><label>Mã học phần</label><input asp-for="MaHocPhan" type="text" class="form-control" /><span asp-validation-for="MaHocPhan"></span></div>
+<div class="form-group"><label>Tên học phần</label><input asp-for="TenHocPhan" type="text" class="form-control" /><span asp-validation-for="TenHocPhan"></span></div>
+<div class="form-group"><label>Số tín chỉ</label><input asp-for="SoTinChi" type="number" class="form-control" /><span asp-validation-for="SoTinChi"></span></div>
+<div class="form-group"><label>Số tiết</label><input asp-for="SoTiet" type="number" class="form-control" /><span asp-validation-for="SoTiet"></span></div>
+<div class="form-group"><label>Điều kiện tiên quyết</label><input asp-for="DieuKienTienQuyet" type="text" class="form-control" /><span asp-validation-for="DieuKienTienQuyet"></span></div>
+<button class="btn">Lưu</button> <a class="btn btn-secondary" asp-action="Index">Quay lại</a></form></div>

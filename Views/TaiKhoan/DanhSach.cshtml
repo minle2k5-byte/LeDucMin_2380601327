@@ -1,0 +1,68 @@
+﻿@model IEnumerable<NguoiDung>
+
+<h1>Quản lý tài khoản</h1>
+
+@if (TempData["ThongBao"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["ThongBao"]
+    </div>
+}
+
+<a class="btn btn-success" asp-action="DangKy">
+    Tạo tài khoản
+</a>
+
+<br />
+<br />
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Tên đăng nhập</th>
+            <th>Email</th>
+            <th>Vai trò</th>
+            <th>Kích hoạt</th>
+            <th>Chức năng</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.TenDangNhap</td>
+                <td>@item.Email</td>
+                <td>@item.VaiTro</td>
+                <td>@(item.KichHoat ? "Có" : "Không")</td>
+
+                <td>
+                    <a asp-action="Sua"
+                       asp-route-id="@item.Id">
+                        Sửa
+                    </a>
+                    |
+
+                    <a asp-action="DoiTrangThai"
+                       asp-route-id="@item.Id">
+                        @(item.KichHoat ? "Khóa" : "Mở")
+                    </a>
+                    |
+
+                    <a asp-action="ResetMatKhau"
+                       asp-route-id="@item.Id"
+                       onclick="return confirm('Reset mật khẩu về Sv@123?')">
+                        Reset MK
+                    </a>
+                    |
+
+                    <a asp-action="Xoa"
+                       asp-route-id="@item.Id"
+                       onclick="return confirm('Xóa tài khoản này?')">
+                        Xóa
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

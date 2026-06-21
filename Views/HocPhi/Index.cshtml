@@ -1,0 +1,45 @@
+﻿@model IEnumerable<HocPhi>
+
+<h1>Học phí</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Sinh viên</th>
+            <th>Học kỳ</th>
+            <th>Tổng tín chỉ</th>
+            <th>Giá/tín chỉ</th>
+            <th>Số tiền</th>
+            <th>Trạng thái</th>
+
+            @if (User.IsInRole("Admin"))
+            {
+                <th>Chức năng</th>
+            }
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.SinhVien?.HoTen</td>
+                <td>@item.HocKy?.TenHocKy - @item.HocKy?.NamHoc?.TenNamHoc</td>
+                <td>@item.TongTinChi</td>
+                <td>@item.DonGiaTinChi.ToString("N0") đ</td>
+                <td><b>@item.SoTien.ToString("N0") đ</b></td>
+                <td>@(item.DaThanhToan ? "Đã thanh toán" : "Chưa thanh toán")</td>
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <td>
+                        <a asp-action="DoiTrangThai"
+                           asp-route-id="@item.Id">
+                            @(item.DaThanhToan ? "Chuyển chưa đóng" : "Xác nhận đã đóng")
+                        </a>
+                    </td>
+                }
+            </tr>
+        }
+    </tbody>
+</table>

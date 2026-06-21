@@ -1,0 +1,43 @@
+@model ChuyenCan
+
+<h1>Điểm danh sinh viên</h1>
+
+<div class="card">
+    <form asp-action="DiemDanh" method="post">
+        <div class="form-group">
+            <label>Sinh viên</label>
+            <select asp-for="SinhVienId"
+                    asp-items="ViewBag.SinhVienId"
+                    class="form-control"></select>
+        </div>
+
+        <div class="form-group">
+            <label>Lớp học phần</label>
+            <select asp-for="LopHocPhanId"
+                    asp-items="ViewBag.LopHocPhanId"
+                    class="form-control"></select>
+        </div>
+
+        <div class="form-group">
+            <label>Ngày điểm danh</label>
+            <input asp-for="NgayDiemDanh"
+                   type="date"
+                   class="form-control" />
+        </div>
+
+        <div class="form-group">
+            <label>Trạng thái</label>
+            <select asp-for="TrangThai"
+                    asp-items="Html.GetEnumSelectList<TrangThaiDiemDanh>()"
+                    class="form-control"></select>
+        </div>
+
+        <div class="form-group">
+            <label>Ghi chú</label>
+            <input asp-for="GhiChu" class="form-control" />
+        </div>
+
+        <button class="btn btn-success">Lưu</button>
+        <a class="btn btn-secondary" asp-action="Index">Quay lại</a>
+    </form>
+</div>

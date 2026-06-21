@@ -1,0 +1,78 @@
+@model IEnumerable<LopHocPhan>
+
+<h1>Thời khóa biểu</h1>
+
+@if (User.IsInRole("Admin"))
+{
+    <a class="btn btn-success" asp-action="Them">Thêm lịch học</a>
+    <br />
+    <br />
+}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Học phần</th>
+            <th>Giảng viên</th>
+            <th>Học kỳ</th>
+            <th>Lịch học</th>
+            <th>Sĩ số tối đa</th>
+            @if (User.IsInRole("Admin"))
+            {
+                <th>Chức năng</th>
+            }
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.HocPhan?.TenHocPhan</td>
+                <td>@item.GiangVien?.HoTen</td>
+                <td>@item.HocKy?.TenHocKy - @item.HocKy?.NamHoc?.TenNamHoc</td>
+
+                <td>
+                    @foreach (var lich in item.LichHocs.OrderBy(x => x.NgayHoc))
+                    {
+                        <div class="lich-item">
+                            <b>@lich.Thu</b> - @lich.NgayHoc?.ToString("dd/MM/yyyy")
+                            <br />
+                            Tiết @lich.TietBatDau - @lich.TietKetThuc,
+                            Phòng @lich.PhongHoc
+                        </div>
+                    }
+                </td>
+
+                <td>@item.SiSoToiDa</td>
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <td>
+                        <a asp-action="Sua" asp-route-id="@item.Id">Sửa</a> |
+                        <a asp-action="Xoa"
+                           asp-route-id="@item.Id"
+                           onclick="return confirm('Bạn có chắc muốn xóa lịch học này?')">
+                            Xóa
+                        </a>
+                    </td>
+                }
+            </tr>
+        }
+    </tbody>
+</table>
+
+<style>
+    .lich-item {
+        padding: 5px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .lich-item:last-child {
+        border-bottom: none;
+    }
+
+    table th, table td {
+        vertical-align: top;
+    }
+</style>

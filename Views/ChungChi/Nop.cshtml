@@ -1,0 +1,18 @@
+﻿@model ChungChi
+
+<h1>Nộp chứng chỉ</h1>
+
+<form asp-action="Nop" method="post" enctype="multipart/form-data">
+
+    <div class="form-group">
+        <label>Tên chứng chỉ</label>
+        <input name="tenChungChi" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Tệp đính kèm</label>
+        <input type="file" name="tepDinhKem" class="form-control" />
+    </div>
+
+    <button class="btn btn-primary">Nộp</button>
+</form>

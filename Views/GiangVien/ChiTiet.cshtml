@@ -1,0 +1,2 @@
+@model GiangVien
+<h1>Chi tiết Giảng Viên</h1><div class="card"><p><b>Mã GV:</b> @Model.MaGV</p><p><b>Họ tên:</b> @Model.HoTen</p><p><b>Email:</b> @Model.Email</p><p><b>Chuyên ngành:</b> @Model.ChuyenNganh</p><p><b>Khoa:</b> @Model.Khoa?.TenKhoa</p><a class="btn btn-secondary" asp-action="Index">Quay lại</a></div>

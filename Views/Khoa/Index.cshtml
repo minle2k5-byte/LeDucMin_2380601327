@@ -1,0 +1,12 @@
+@model IEnumerable<Khoa>
+@{ ViewData["Title"] = "Quản lý Khoa"; }
+<h1>Quản lý Khoa</h1>
+<div class="card">
+<form method="get">
+<input name="tuKhoa" value="@ViewBag.TuKhoa" class="form-control" placeholder="Tìm kiếm..." />
+<br/><button class="btn">Tìm kiếm</button> <a class="btn btn-success" asp-action="Them">Thêm mới</a>
+</form>
+</div>
+<table class="table"><thead><tr><th>MaKhoa</th><th>TenKhoa</th><th>MoTa</th><th>Chức năng</th></tr></thead><tbody>
+@foreach(var item in Model){<tr><td>@item.MaKhoa</td><td>@item.TenKhoa</td><td>@item.MoTa</td><td class="actions"><a asp-action="ChiTiet" asp-route-id="@item.Id">Chi tiết</a><a asp-action="Sua" asp-route-id="@item.Id">Sửa</a><a asp-action="Xoa" asp-route-id="@item.Id" onclick="return confirm('Bạn chắc chắn muốn xóa?')">Xóa</a></td></tr>}
+</tbody></table>

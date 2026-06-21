@@ -1,0 +1,105 @@
+@model IEnumerable<GiangVien>
+
+<h1>Quản lý Giảng Viên</h1>
+
+@if (TempData["ThongBao"] != null)
+{
+    <div class="alert alert-success">@TempData["ThongBao"]</div>
+}
+
+@if (TempData["Loi"] != null)
+{
+    <div class="alert alert-danger">@TempData["Loi"]</div>
+}
+
+<div class="card">
+    <form method="get">
+        <input name="tuKhoa"
+               value="@ViewBag.TuKhoa"
+               class="form-control"
+               placeholder="Tìm mã GV, tên, khoa..." />
+
+        <br />
+
+        <button class="btn btn-primary">Tìm kiếm</button>
+
+        @if (User.IsInRole("Admin"))
+        {
+            <a class="btn btn-success" asp-action="Them">Thêm mới</a>
+        }
+    </form>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Mã GV</th>
+            <th>Họ tên</th>
+            <th>Email</th>
+            <th>Chuyên ngành</th>
+            <th>Khoa</th>
+            <th>Chức năng</th>
+            <th>Trạng thái</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.MaGV</td>
+                <td>@item.HoTen</td>
+                <td>@item.Email</td>
+                <td>@item.ChuyenNganh</td>
+                <td>@item.Khoa?.TenKhoa</td>
+
+                <td class="actions">
+                    <a class="btn btn-info btn-sm"
+                       asp-action="ChiTiet"
+                       asp-route-id="@item.Id">
+                        Chi tiết
+                    </a>
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a class="btn btn-warning btn-sm"
+                           asp-action="Sua"
+                           asp-route-id="@item.Id">
+                            Sửa
+                        </a>
+
+                        @if (!item.DaXoa)
+                        {
+                            <a class="btn btn-danger btn-sm"
+                               asp-action="Xoa"
+                               asp-route-id="@item.Id"
+                               onclick="return confirm('Ẩn giảng viên này?')">
+                                Xóa mềm
+                            </a>
+                        }
+                        else
+                        {
+                            <a class="btn btn-success btn-sm"
+                               asp-action="MoLai"
+                               asp-route-id="@item.Id"
+                               onclick="return confirm('Mở lại giảng viên này?')">
+                                Mở lại
+                            </a>
+                        }
+                    }
+                </td>
+
+                <td>
+                    @if (item.DaXoa)
+                    {
+                        <span class="badge bg-danger">Đã ẩn</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success">Đang hoạt động</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

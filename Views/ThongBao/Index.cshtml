@@ -1,0 +1,92 @@
+@model IEnumerable<ThongBao>
+
+@{
+    ViewData["Title"] = "Quản lý thông báo";
+}
+
+<h1>Quản lý thông báo</h1>
+@if (User.IsInRole("SinhVien") && ViewBag.DiemThap != null)
+{
+    var diemThap = ViewBag.DiemThap as List<Diem>;
+
+    if (diemThap != null && diemThap.Any())
+    {
+        <div class="alert alert-error">
+            <b>Cảnh báo học tập:</b>
+            Bạn có học phần điểm thấp, cần cải thiện kết quả học tập.
+
+            <ul>
+                @foreach (var d in diemThap)
+                {
+                    <li>
+                        @d.LopHocPhan?.HocPhan?.TenHocPhan:
+                        @d.DiemTongKet.ToString("0.00") điểm
+                    </li>
+                }
+            </ul>
+        </div>
+    }
+}
+<div class="card">
+    <form method="get">
+        <input name="tuKhoa"
+               value="@ViewBag.TuKhoa"
+               class="form-control"
+               placeholder="Tìm kiếm..." />
+
+        <br />
+
+        <button class="btn" type="submit">Tìm kiếm</button>
+
+        @if (User.IsInRole("Admin"))
+        {
+            <a class="btn btn-success" asp-action="Them">Thêm mới</a>
+        }
+    </form>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Tiêu đề</th>
+            <th>Người gửi</th>
+            <th>Ngày gửi</th>
+            <th>Chức năng</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.TieuDe</td>
+                <td>@item.NguoiGui</td>
+                <td>@item.NgayGui.ToString("dd/MM/yyyy HH:mm")</td>
+                <td class="actions">
+                    <a asp-action="ChiTiet"
+                       asp-route-id="@item.Id">
+                        Chi tiết
+                    </a>
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <span>|</span>
+
+                        <a asp-action="Sua"
+                           asp-route-id="@item.Id">
+                            Sửa
+                        </a>
+
+                        <span>|</span>
+
+                        <a asp-action="Xoa"
+                           asp-route-id="@item.Id"
+                           onclick="return confirm('Bạn chắc chắn muốn xóa?')">
+                            Xóa
+                        </a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

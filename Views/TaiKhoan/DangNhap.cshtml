@@ -1,0 +1,201 @@
+@model QuanLySinhVien.ViewModels.DangNhapVM
+@{
+   
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng nhập - Hệ thống quản lý sinh viên</title>
+
+    <style>
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #E8EDF5; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+       
+        .login-wrapper {
+            background: #ffffff;
+            width: 420px;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Phần Logo và Tiêu đề */
+        .logo-container {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+            .logo-container img {
+                max-width: 80px;
+                height: auto;
+            }
+
+        .app-title {
+            text-align: center;
+            font-size: 1.25rem;
+            color: #334155;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        /* Form Nhập Liệu */
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+            .form-group label {
+                display: block;
+                margin-bottom: 8px;
+                font-weight: 600;
+                color: #475569;
+                font-size: 0.95rem;
+            }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: #1E293B;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        /* Ô mật khẩu có nền hơi xanh nhạt như ảnh */
+        input[type="password"].form-control {
+            background-color: #F1F5F9;
+        }
+
+        .form-control:focus {
+            border-color: #5A5CED;
+            background-color: #ffffff;
+        }
+
+        /* Nút Đăng Nhập */
+        .btn-login {
+            width: 100%;
+            background-color: #5A5CED; /* Màu tím/xanh giống thiết kế */
+            color: #ffffff;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 5px;
+        }
+
+            .btn-login:hover {
+                background-color: #4F46E5;
+            }
+
+        /* Link Quên Mật Khẩu */
+        .forgot-pwd {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #5A5CED;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+            .forgot-pwd:hover {
+                text-decoration: underline;
+            }
+
+        /* Hiển thị lỗi đăng nhập (nếu có) */
+        .validation-summary-errors {
+            color: #dc2626;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            background: #fee2e2;
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+            .validation-summary-errors ul {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+    </style>
+</head>
+<body>
+
+    <div class="login-wrapper">
+
+        <div class="logo-container">
+            <img src="~/images/logo.png" alt="Logo" />
+        </div>
+
+        <h2 class="app-title">Hệ thống quản lý sinh viên</h2>
+
+        <form asp-action="DangNhap" method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="validation-summary-errors">
+            </div>
+
+            <div class="form-group">
+                <label>Tên đăng nhập</label>
+                <input asp-for="TenDangNhap"
+                       class="form-control"
+                       placeholder="Nhập tên đăng nhập"
+                       required />
+            </div>
+
+            <div class="form-group">
+                <label>Mật khẩu</label>
+                <input asp-for="MatKhau"
+                       type="password"
+                       class="form-control"
+                       placeholder="Nhập mật khẩu"
+                       required />
+            </div>
+
+            <div class="login-options">
+
+                <label class="remember-me">
+                    <input type="checkbox" />
+                    <span>Lưu mật khẩu</span>
+                </label>
+
+                <a asp-controller="TaiKhoan"
+                   asp-action="QuenMatKhau"
+                   class="forgot-pwd">
+                    Quên mật khẩu?
+                </a>
+
+            </div>
+
+            <button type="submit" class="btn-login">
+                Đăng nhập
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

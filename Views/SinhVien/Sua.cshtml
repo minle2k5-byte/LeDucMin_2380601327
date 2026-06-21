@@ -1,0 +1,166 @@
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model SinhVien
+
+<h1>Sửa Sinh Viên</h1>
+
+<div class="card">
+    <form asp-action="Sua" method="post">
+        <input type="hidden" asp-for="Id" />
+
+        <div class="form-group">
+            <label>MSSV</label>
+            <input asp-for="MSSV" class="form-control" />
+            <span asp-validation-for="MSSV" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Họ tên</label>
+            <input asp-for="HoTen" class="form-control" />
+            <span asp-validation-for="HoTen" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Ngày sinh</label>
+            <input asp-for="NgaySinh" type="date" class="form-control" />
+        </div>
+
+        <div class="form-group">
+            <label>Giới tính</label>
+            <select asp-for="GioiTinh"
+                    asp-items="Html.GetEnumSelectList<GioiTinh>()"
+                    class="form-control">
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input asp-for="Email" class="form-control" />
+        </div>
+
+        <div class="form-group">
+            <label>Số điện thoại</label>
+            <input asp-for="SoDienThoai" class="form-control" />
+        </div>
+
+        <div class="form-group">
+            <label>Địa chỉ</label>
+            <textarea asp-for="DiaChi" class="form-control"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Khoa</label>
+            <select id="KhoaId" class="form-control">
+                <option value="">-- Chọn khoa --</option>
+
+                @foreach (SelectListItem khoa in ViewBag.KhoaId)
+                {
+                    if (ViewBag.KhoaDangChon != null &&
+                    khoa.Value == ViewBag.KhoaDangChon.ToString())
+                    {
+                        <option value="@khoa.Value" selected>
+                            @khoa.Text
+                        </option>
+                    }
+                    else
+                    {
+                        <option value="@khoa.Value">
+                            @khoa.Text
+                        </option>
+                    }
+                }
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Lớp</label>
+
+            <select asp-for="LopId"
+                    id="LopId"
+                    class="form-control">
+
+                <option value="">-- Chọn lớp --</option>
+
+                @foreach (var lop in ViewBag.DanhSachLop)
+                {
+                    if (Model.LopId == lop.Id)
+                    {
+                        <option value="@lop.Id"
+                                data-khoa="@lop.KhoaId"
+                                selected>
+                            @lop.TenLop
+                        </option>
+                    }
+                    else
+                    {
+                        <option value="@lop.Id"
+                                data-khoa="@lop.KhoaId">
+                            @lop.TenLop
+                        </option>
+                    }
+                }
+            </select>
+        </div>
+
+        <br />
+
+        <button type="submit" class="btn btn-primary">
+            Lưu
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Quay lại
+        </a>
+
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+
+        function locLopTheoKhoa() {
+
+            var khoaId =
+                document.getElementById("KhoaId").value;
+
+            var lopSelect =
+                document.getElementById("LopId");
+
+            var options =
+                lopSelect.querySelectorAll("option");
+
+            options.forEach(function(option) {
+
+                if (option.value === "") {
+                    option.style.display = "block";
+                }
+                else {
+
+                    if (option.getAttribute("data-khoa")
+                        === khoaId) {
+
+                        option.style.display = "block";
+                    }
+                    else {
+
+                        option.style.display = "none";
+                    }
+                }
+            });
+        }
+
+        document
+            .getElementById("KhoaId")
+            .addEventListener("change", function () {
+
+                document.getElementById("LopId").value = "";
+
+                locLopTheoKhoa();
+            });
+
+        window.onload = function () {
+            locLopTheoKhoa();
+        };
+
+    </script>
+}

@@ -1,0 +1,105 @@
+@model SinhVien
+
+<h1>Thêm Sinh Viên</h1>
+
+<div class="card">
+    <form asp-action="Them" method="post">
+
+        <div class="form-group">
+            <label>MSSV</label>
+            <input asp-for="MSSV" class="form-control" />
+            <span asp-validation-for="MSSV"></span>
+        </div>
+        <div class="form-group">
+            <label>Tài khoản sinh viên</label>
+            <select asp-for="NguoiDungId"
+                    asp-items="ViewBag.NguoiDungId"
+                    class="form-control">
+                <option value="">-- Chọn tài khoản --</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Họ tên</label>
+            <input asp-for="HoTen" class="form-control" />
+            <span asp-validation-for="HoTen"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Ngày sinh</label>
+            <input asp-for="NgaySinh" type="date" class="form-control" />
+        </div>
+
+        <div class="form-group">
+            <label>Giới tính</label>
+            <select asp-for="GioiTinh"
+                    asp-items="Html.GetEnumSelectList<GioiTinh>()"
+                    class="form-control">
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input asp-for="Email" class="form-control" />
+        </div>
+
+        <div class="form-group">
+            <label>Số điện thoại</label>
+            <input asp-for="SoDienThoai" class="form-control" />
+        </div>
+
+        <div class="form-group">
+            <label>Địa chỉ</label>
+            <textarea asp-for="DiaChi" class="form-control"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Khoa</label>
+            <select id="KhoaId" class="form-control">
+                <option value="">-- Chọn khoa --</option>
+                @foreach (var khoa in ViewBag.KhoaId)
+                {
+                    <option value="@khoa.Value">@khoa.Text</option>
+                }
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Lớp</label>
+            <select asp-for="LopId" id="LopId" class="form-control">
+                <option value="">-- Chọn lớp --</option>
+                @foreach (var lop in ViewBag.DanhSachLop)
+                {
+                    <option value="@lop.Id" data-khoa="@lop.KhoaId">
+                        @lop.TenLop
+                    </option>
+                }
+            </select>
+        </div>
+
+        <button class="btn">Lưu</button>
+        <a class="btn btn-secondary" asp-action="Index">Quay lại</a>
+
+    </form>
+</div>
+
+
+<script>
+    document.getElementById("KhoaId").addEventListener("change", function () {
+        var khoaId = this.value;
+        var lopSelect = document.getElementById("LopId");
+        var options = lopSelect.querySelectorAll("option");
+
+        lopSelect.value = "";
+
+        options.forEach(function (option) {
+            if (option.value === "") {
+                option.style.display = "block";
+            } else {
+                option.style.display =
+                    option.getAttribute("data-khoa") === khoaId
+                        ? "block"
+                        : "none";
+            }
+        });
+    });
+</script>

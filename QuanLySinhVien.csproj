@@ -1,0 +1,158 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.27">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.6" />
+    <PackageReference Include="ClosedXML" Version="0.105.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.27" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.27">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.23" />
+    <PackageReference Include="QuestPDF" Version="2024.3.10" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="10.2.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="wwwroot\images\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\Lenovo\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\OFL.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\Lenovo\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-ThinItalic.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\Lenovo\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-Thin.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\Lenovo\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-SemiBoldItalic.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\Lenovo\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-SemiBold.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\Lenovo\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-Regular.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\Lenovo\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-MediumItalic.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\Lenovo\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-Medium.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\Lenovo\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-LightItalic.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\Lenovo\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-Light.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\Lenovo\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-Italic.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\Lenovo\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-ExtraLightItalic.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\Lenovo\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-ExtraLight.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\Lenovo\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-ExtraBoldItalic.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\Lenovo\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-ExtraBold.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\Lenovo\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-BoldItalic.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\Lenovo\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-Bold.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\Lenovo\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-BlackItalic.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\Lenovo\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-Black.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\Lenovo\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-Light.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\Lenovo\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-Medium.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\DucMin\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\OFL.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\DucMin\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-ThinItalic.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\DucMin\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-Thin.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\DucMin\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-SemiBoldItalic.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\DucMin\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-SemiBold.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\DucMin\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-Regular.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\DucMin\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-MediumItalic.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\DucMin\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-Medium.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\DucMin\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-LightItalic.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\DucMin\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-Light.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\DucMin\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-Italic.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\DucMin\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-ExtraLightItalic.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\DucMin\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-ExtraLight.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\DucMin\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-ExtraBoldItalic.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\DucMin\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-ExtraBold.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\DucMin\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-BoldItalic.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\DucMin\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-Bold.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\DucMin\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-BlackItalic.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\DucMin\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-Black.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\DucMin\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\OFL.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\DucMin\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\OFL.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\DucMin\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-ThinItalic.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\DucMin\.nuget\packages\questpdf\2024.3.10\buildTransitive\..\LatoFont\Lato-Thin.ttf" />
+  </ItemGroup>
+</Project>

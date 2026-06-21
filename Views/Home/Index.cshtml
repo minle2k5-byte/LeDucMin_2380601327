@@ -1,0 +1,187 @@
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<div class="home-shop">
+
+    <div class="home-top">
+        <div class="container d-flex justify-content-between">
+            <span>Hệ thống quản lý đào tạo trực tuyến</span>
+            <span>Hỗ trợ đào tạo • Quản lý học vụ • Thống kê</span>
+        </div>
+    </div>
+
+    <nav class="home-nav">
+        <div class="container nav-wrapper">
+            <a class="nav-brand" href="#">
+                <img src="~/images/logo.png" class="nav-logo" alt="Logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3413/3413535.png'" />
+                <span>StudentMS</span>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="#" class="active">Trang chủ</a></li>
+                <li><a href="#">Giới thiệu</a></li>
+                <li><a href="#">Tin tức & Thông báo</a></li>
+                <li><a href="#">Hướng dẫn</a></li>
+                <li><a href="#">Liên hệ</a></li>
+            </ul>
+
+            <div class="nav-action">
+                <a asp-controller="TaiKhoan" asp-action="DangNhap" class="btn-login-main">
+                    Đăng nhập
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container main-layout">
+
+        <!-- Khối Thống kê quy mô (Thay cho Truy cập nhanh) -->
+        <div class="sidebar-box">
+            <h4 class="box-title">📊 Quy mô đào tạo</h4>
+            <div class="sys-stats">
+                <div class="sys-stat-item">
+                    <div class="sys-icon bg-blue-light">👨‍🎓</div>
+                    <div class="sys-info">
+                        <strong>15.200+</strong>
+                        <span>Sinh viên đang học</span>
+                    </div>
+                </div>
+                <div class="sys-stat-item">
+                    <div class="sys-icon bg-green-light">👨‍🏫</div>
+                    <div class="sys-info">
+                        <strong>450+</strong>
+                        <span>Giảng viên & Cán bộ</span>
+                    </div>
+                </div>
+                <div class="sys-stat-item">
+                    <div class="sys-icon bg-purple-light">🏢</div>
+                    <div class="sys-info">
+                        <strong>35</strong>
+                        <span>Chương trình đào tạo</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+            <div class="sidebar-box">
+                <h4 class="box-title">📢 Bảng tin vắn</h4>
+                <ul class="mini-news">
+                    <li>
+                        <a href="#">Thông báo lịch nghỉ Lễ Quốc khánh 2/9 năm 2026</a>
+                        <span class="date">15/08/2026</span>
+                    </li>
+                    <li>
+                        <a href="#">Kế hoạch thi kết thúc học kỳ 2 (Đợt 2)</a>
+                        <span class="date">10/08/2026</span>
+                    </li>
+                    <li>
+                        <a href="#">Cập nhật học phí học kỳ 1 năm học 2026-2027</a>
+                        <span class="date">05/08/2026</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="sidebar-box support-box">
+                <div class="sp-icon">💬</div>
+                <h5>Cần hỗ trợ?</h5>
+                <p>Liên hệ ngay với bộ phận IT hoặc Phòng Đào tạo.</p>
+                <strong>Hotline: (028) 3812 3456</strong>
+            </div>
+
+        </aside>
+
+        <main class="right-content">
+
+            <div class="hero-banner-box">
+                <div class="hero-text">
+                    <span class="badge-custom">NĂM HỌC 2026 - 2027</span>
+                    <h1>Quản lý sinh viên dễ dàng, nhanh chóng và hiện đại</h1>
+                    <p>Nền tảng hỗ trợ sinh viên và giảng viên theo dõi lịch học, điểm số, học phí và cập nhật thông báo học vụ một cách trực quan nhất.</p>
+                </div>
+                <div class="hero-image">
+                    <img src="~/images/anh.jpg" alt="Minh họa" onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1470&auto=format&fit=crop'" />
+                </div>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon bg-blue-light">👨‍🎓</div>
+                    <h5>Sinh viên</h5>
+                    <p>Xem điểm, lịch học, lịch thi và thanh toán học phí trực tuyến.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon bg-green-light">👨‍🏫</div>
+                    <h5>Giảng viên</h5>
+                    <p>Quản lý lịch dạy, nhập điểm và theo dõi chuyên cần.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon bg-purple-light">📚</div>
+                    <h5>Học phần</h5>
+                    <p>Đăng ký môn học và điều chỉnh tín chỉ dễ dàng.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon bg-orange-light">📊</div>
+                    <h5>Thống kê</h5>
+                    <p>Báo cáo tổng quan về học vụ và tài chính.</p>
+                </div>
+            </div>
+
+            <div class="info-banner-full">
+                <div class="info-content">
+                    <h3>Hệ thống hỗ trợ quản lý đào tạo toàn diện</h3>
+                    <p>Phân quyền rõ ràng cho Admin, Giảng viên và Sinh viên. Dữ liệu được lưu trữ an toàn, quản lý tập trung và xuất báo cáo chuyên sâu.</p>
+                </div>
+                <div class="info-icon">🎓</div>
+            </div>
+
+        </main>
+    </div>
+
+    <footer class="footer-light">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col brand-col">
+                    <div class="footer-brand">
+                        <img src="~/images/logo.png" alt="Logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3413/3413535.png'" />
+                        <h4>StudentMS</h4>
+                    </div>
+                    <p>Hệ thống quản lý đào tạo hiện đại, cung cấp nền tảng kết nối trực tuyến hiệu quả và an toàn giữa Nhà trường, Giảng viên và Sinh viên.</p>
+                </div>
+
+                <div class="footer-col links-col">
+                    <h5>Liên kết nhanh</h5>
+                    <ul>
+                        <li><a href="#">Cổng thông tin Sinh viên</a></li>
+                        <li><a href="#">Cổng thông tin Giảng viên</a></li>
+                        <li><a href="#">Tra cứu văn bằng</a></li>
+                        <li><a href="#">Quy chế & Đào tạo</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col contact-col">
+                    <h5>Thông tin liên hệ</h5>
+                    <ul>
+                        <li><strong>📍 Địa chỉ:</strong> Khu đô thị Đại học, TP. Hồ Chí Minh</li>
+                        <li><strong>📞 Điện thoại:</strong> (028) 3812 3456</li>
+                        <li><strong>✉️ Email:</strong> support@studentms.edu.vn</li>
+                        <li><strong>🕒 Giờ làm việc:</strong> 07:30 - 17:00 (Thứ 2 - Thứ 6)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="copyright">© 2026 StudentMS. All rights reserved.</div>
+                <div class="footer-social">
+                    <a href="#">Facebook</a> <span class="divider">•</span>
+                    <a href="#">YouTube</a> <span class="divider">•</span>
+                    <a href="#">Zalo Official</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</div>
